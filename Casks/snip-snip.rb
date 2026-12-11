@@ -7,11 +7,12 @@ cask "snip-snip" do
   desc "Screenshot and annotation tool"
   homepage "https://github.com/k-dang/snip-snip"
 
+  depends_on :macos
+
   app "snip-snip.app"
 
   # The app isn't notarized, so Gatekeeper would refuse to open it.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/snip-snip.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/snip-snip.app"]
   end
 end

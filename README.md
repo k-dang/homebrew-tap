@@ -4,6 +4,7 @@ My personal Homebrew tap.
 
 ```sh
 brew tap k-dang/tap
+brew trust k-dang/tap
 brew install --cask snip-snip
 ```
 
